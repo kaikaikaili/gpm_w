@@ -47,11 +47,3 @@ are 49 x 49 patches; the patch with the largest mean updraft is kept.
 3. Weights uploaded to the `v1.0.0` GitHub Release — done.
 4. `assets.json` points at the release download URLs — done.
 5. Verify the download path: `python scripts/download_assets.py`.
-
-To regenerate a simulation example from the HDF5 file instead of the per-case
-npz:
-
-```bash
-python tools/export_sim_cases.py --h5 /work/likai/dsts_27/test.h5 \
-    --indices 0,17 --name Lekima2019 --out-dir examples/sim
-```

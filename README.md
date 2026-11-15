@@ -111,20 +111,6 @@ python tools/export_gpm_cases.py --case Muifa2022
 
 on a machine with the JAXA `gpm` package and 2A-DPR access.
 
-## Rebuilding the simulation examples
-
-The HDF5 datasets are not redistributed. On the cluster:
-
-```bash
-python tools/export_sim_cases.py --h5 /work/likai/dsts_27/test.h5 \
-    --indices 0,17 --name Lekima2019 --out-dir examples/sim
-python tools/export_sim_cases.py --h5 /work/likai/dsts_27/test_Mor.h5 \
-    --indices 0,17 --name Lekima2019_Mor --out-dir examples/sim
-```
-
-Use `--list` to inspect the number of samples. Re-run
-`tools/make_norm_cfg.py` only if the original `norm_cfg.json` is lost.
-
 ## Repository layout
 
 ```
