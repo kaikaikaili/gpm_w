@@ -1,0 +1,5 @@
+{
+  "_comment": "Copy the exact file used in training from /work/likai/dsts_27/norm_cfg.json to configs/norm_cfg.json. Its 'wa' block (27 per-level mean/std) is required for physical-unit output; without it predictions stay in normalised space.",
+  "ku": {"min": 15.0, "max": 50.0, "type": "minmax_minus_one"},
+  "ku_ka": {"min": -2.0, "max": 12.0, "type": "minmax_minus_one"}
+}

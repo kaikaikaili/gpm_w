@@ -1,0 +1,9 @@
+{
+  "name": "auconv3d_morrison_ep50",
+  "arch": "AttentionUNet3D",
+  "img_ch": 2,
+  "output_channels": 1,
+  "base_channels": 36,
+  "input": ["Ku reflectivity (dBZ, normalised)", "Ku-Ka DFR (dB, normalised)"],
+  "levels_m": [150, 300, 450, 600, 750, 900, 1050, 1200, 1500, 1800, 2100, 2400, 2700, 3000, 3300, 3900, 4500, 5100, 5700, 6300, 6900, 7800, 8700, 9600, 10500, 11400, 12600]
+}

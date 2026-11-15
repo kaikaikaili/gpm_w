@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Download released weights and example cases listed in assets/assets.json."""
+
+import argparse
+import hashlib
+import json
+import os
+import urllib.request
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def parse_args():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--manifest", default="assets/assets.json")
+    p.add_argument("--only", default=None, help="download a single asset by name")
+    p.add_argument("--force", action="store_true")
+    return p.parse_args()
+
+
+def main():
+    args = parse_args()
+    with open(args.manifest) as f:
+        manifest = json.load(f)
+
+    for item in manifest["assets"]:
+        if args.only and item["name"] != args.only:
+            continue
+        dst = item["path"]
+        if os.path.exists(dst) and not args.force:
+            if sha256(dst) == item["sha256"]:
+                print(f"[skip] {dst} (verified)")
+                continue
+            print(f"[warn] {dst} exists with a different checksum, re-downloading")
+        if not item["url"] or item["url"].startswith("REPLACE"):
+            print(f"[todo] {item['name']}: set the release URL in {args.manifest}")
+            continue
+        os.makedirs(os.path.dirname(dst) or ".", exist_ok=True)
+        print(f"[get ] {item['name']} -> {dst}")
+        urllib.request.urlretrieve(item["url"], dst)
+        digest = sha256(dst)
+        status = "ok" if digest == item["sha256"] else "MISMATCH"
+        print(f"[{status}] sha256={digest}")
+
+    print("done")
+
+
+if __name__ == "__main__":
+    main()
