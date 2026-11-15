@@ -5,6 +5,8 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
+import urllib.error
 import urllib.request
 
 
@@ -14,6 +16,14 @@ def sha256(path):
         for chunk in iter(lambda: f.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def fetch(url, dst, token=None, headers=None):
+    req = urllib.request.Request(url, headers=headers or {})
+    if token:
+        req.add_header("Authorization", f"token {token}")
+    with urllib.request.urlopen(req) as src, open(dst, "wb") as out:
+        shutil.copyfileobj(src, out, 1 << 20)
 
 
 def parse_args():
@@ -43,7 +53,15 @@ def main():
             continue
         os.makedirs(os.path.dirname(dst) or ".", exist_ok=True)
         print(f"[get ] {item['name']} -> {dst}")
-        urllib.request.urlretrieve(item["url"], dst)
+        token = os.environ.get("GITHUB_TOKEN")
+        try:
+            fetch(item["url"], dst, token)
+        except urllib.error.HTTPError as exc:
+            # Private repositories return 404 on the browser download URL; the
+            # release asset API endpoint works with a token instead.
+            if exc.code != 404 or not token or not item.get("api_url"):
+                raise
+            fetch(item["api_url"], dst, token, {"Accept": "application/octet-stream"})
         digest = sha256(dst)
         status = "ok" if digest == item["sha256"] else "MISMATCH"
         print(f"[{status}] sha256={digest}")

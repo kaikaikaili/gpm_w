@@ -42,6 +42,19 @@ weights/ddim3d_ep747.pth
 `scripts/download_assets.py` reads `assets/assets.json`, which points at the
 `v1.0.0` release, and verifies SHA256 on download:
 
+```bash
+python scripts/download_assets.py                 # both checkpoints
+python scripts/download_assets.py --only ddim3d_ep747
+```
+
+The repository is currently private, so anonymous download URLs return 404. Set
+`GITHUB_TOKEN` to a token with read access and the script falls back to the
+release asset API:
+
+```bash
+GITHUB_TOKEN=<token> python scripts/download_assets.py
+```
+
 Everything else is committed: the example cases in `examples/` and the training
 normalisation file in `configs/norm_cfg.json` (27 per-level `wa` mean/std,
 needed to convert predictions back to m/s).

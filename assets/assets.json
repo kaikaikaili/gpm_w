@@ -4,6 +4,7 @@
       "name": "unet_auconv3d_morrison_ep50",
       "path": "weights/unet_auconv3d_morrison_ep50.pth",
       "url": "https://github.com/kaikaikaili/gpm_w/releases/download/v1.0.0/unet_auconv3d_morrison_ep50.pth",
+      "api_url": "https://api.github.com/repos/kaikaikaili/gpm_w/releases/assets/750747798",
       "sha256": "cda997c2ee0120451a257c17348d47cf959048959b136d477504ba18de1e2833",
       "size": 114304512
     },
@@ -11,6 +12,7 @@
       "name": "ddim3d_ep747",
       "path": "weights/ddim3d_ep747.pth",
       "url": "https://github.com/kaikaikaili/gpm_w/releases/download/v1.0.0/ddim3d_ep747.pth",
+      "api_url": "https://api.github.com/repos/kaikaikaili/gpm_w/releases/assets/750748931",
       "sha256": "f15aed80315482c7165a22e06b11422eeb733bfb377b9e87b22be9ed29f3dfd1",
       "size": 368615866
     }
