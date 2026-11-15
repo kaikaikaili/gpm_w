@@ -44,8 +44,8 @@ are 49 x 49 patches; the patch with the largest mean updraft is kept.
 
 1. `configs/norm_cfg.json` copied from `/work/likai/dsts_27/norm_cfg.json` — done.
 2. Example cases exported and committed — done.
-3. Upload the two weights to the GitHub Release.
-4. Replace `REPLACE_WITH_RELEASE_URL/...` in `assets.json` with the real URLs.
+3. Weights uploaded to the `v1.0.0` GitHub Release — done.
+4. `assets.json` points at the release download URLs — done.
 5. Verify the download path: `python scripts/download_assets.py`.
 
 To regenerate a simulation example from the HDF5 file instead of the per-case

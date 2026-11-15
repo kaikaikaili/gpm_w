@@ -39,8 +39,8 @@ weights/unet_auconv3d_morrison_ep50.pth
 weights/ddim3d_ep747.pth
 ```
 
-`scripts/download_assets.py` reads `assets/assets.json`; fill in the release
-URLs once they are known (the script verifies SHA256 on download).
+`scripts/download_assets.py` reads `assets/assets.json`, which points at the
+`v1.0.0` release, and verifies SHA256 on download:
 
 Everything else is committed: the example cases in `examples/` and the training
 normalisation file in `configs/norm_cfg.json` (27 per-level `wa` mean/std,
