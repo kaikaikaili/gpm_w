@@ -87,7 +87,7 @@ prediction.
 | `examples/sim/Muifa2022.npz` | test split, 2022-09-12 19:10 UTC, 199x199 | same |
 | `examples/sim/Mangkhut2018.npz` | valid split, 2018-09-13 21:40 UTC, 49x49 patch | same |
 | `examples/sim/Yagi2024.npz` | valid split, 2024-09-05 15:10 UTC, 49x49 patch | same |
-| `examples/gpm/Muifa2022.npz` | GPM DPR 2A-DPR, 2022-09-14 19:25 UTC | DFR, Dm, Nw, vertical velocity, region, lat/lon |
+| `examples/gpm/Muifa2022.npz` | GPM DPR 2A-DPR, 2022-09-12 09:53 UTC | DFR, Dm, Nw, vertical velocity, region, lat/lon |
 | `examples/gpm/Muifa2022_results.npz` | statistics of the U-Net retrieval for the same overpass | region/overall w profiles, CFADs, conditional averages |
 | `examples/gpm/Koinu2023.npz` | GPM DPR 2A-DPR, 2023-10-02 03:44 UTC | same fields |
 | `examples/gpm/Koinu2023_results.npz` | statistics of the U-Net retrieval for the same overpass | region/overall w profiles, CFADs, conditional averages |
@@ -113,6 +113,27 @@ tools/              dataset / GPM case exporters, normalisation builder
 examples/           compact case files (downloaded from the release)
 assets/             asset manifest and checksums
 ```
+
+## Example results
+
+Retrieval of `wa` on the simulation test split and on GPM DPR typhoon overpasses
+(figures regenerated with the committed example cases):
+
+| | |
+|---|---|
+| ![sim](assets/figures/fig_sim_unet_vs_ddim.png) | ![muifa](assets/figures/fig_gpm_Muifa2022v2_swath.png) |
+| ![section](assets/figures/fig_gpm_Muifa2022v2_section.png) | ![scatter](assets/figures/fig_scatter_unet.png) |
+
+- **Top left**: Lekima (2019) WRF test case — UNet vs DDIM vs truth `wa` at
+  1.5 / 4.5 / 9.6 km.
+- **Top right**: Typhoon Muifa GPM DPR overpass (2022-09-12 09:53 UTC) — Ku
+  reflectivity and the UNet / DDIM `wa` retrieval across the swath.
+- **Bottom left**: along-track vertical section through the Muifa eyewall.
+- **Bottom right**: density scatter of retrieved vs true `wa` for the Lekima
+  test case (r = 0.843, RMSE = 0.35 m/s over `Z_Ku > 15 dBZ` pixels).
+
+Regions without radar echo (`Z_Ku < 15 dBZ`) are left blank, and the `wa`
+colour scale is centred on 0 m/s.
 
 ## Notes and limitations
 

@@ -30,7 +30,7 @@ test_model/lsf/ddim_radar_3d_ckpt_fixed/model_ep747.pth
 | `examples/sim/Muifa2022.npz` | test split | 2022-09-12 19:10 | 199 x 199 |
 | `examples/sim/Mangkhut2018.npz` | valid split | 2018-09-13 21:40 | 49 x 49 patch |
 | `examples/sim/Yagi2024.npz` | valid split | 2024-09-05 15:10 | 49 x 49 patch |
-| `examples/gpm/Muifa2022.npz` | GPM DPR 2A-DPR | 2022-09-14 19:25 | swath |
+| `examples/gpm/Muifa2022.npz` | GPM DPR 2A-DPR | 2022-09-12 09:53 | swath |
 | `examples/gpm/Muifa2022_results.npz` | U-Net retrieval | same overpass | swath |
 | `examples/gpm/Koinu2023.npz` | GPM DPR 2A-DPR | 2023-10-02 03:44 | swath |
 | `examples/gpm/Koinu2023_results.npz` | U-Net retrieval | same overpass | swath |
