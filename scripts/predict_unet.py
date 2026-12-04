@@ -22,7 +22,7 @@ def parse_args():
     src.add_argument("--case", help="compact .npz exported by tools/export_*.py")
     src.add_argument("--h5", help="dataset h5 containing ku / ku_ka / wa")
     p.add_argument("--index", type=int, default=0, help="sample index when --h5 is used")
-    p.add_argument("--ckpt", default="weights/unet_auconv3d_morrison_ep50.pth")
+    p.add_argument("--ckpt", default="weights/unet_auconv3d.pth")
     p.add_argument("--norm-cfg", default="configs/norm_cfg.json")
     p.add_argument("--model-cfg", default="configs/unet3d.json")
     p.add_argument("--out", default="outputs/unet_pred.npz")

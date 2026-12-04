@@ -7,8 +7,8 @@ cases and `configs/norm_cfg.json` are committed to this repository.
 
 | repo path | staged file | size (bytes) | sha256 |
 |---|---|---|---|
-| `weights/unet_auconv3d_morrison_ep50.pth` | `../open_source_assets/weights/unet_auconv3d_morrison_ep50.pth` | 114304512 | `cda997c2ee0120451a257c17348d47cf959048959b136d477504ba18de1e2833` |
-| `weights/ddim3d_ep747.pth` | `../open_source_assets/weights/ddim3d_ep747.pth` | 368615866 | `f15aed80315482c7165a22e06b11422eeb733bfb377b9e87b22be9ed29f3dfd1` |
+| `weights/unet_auconv3d.pth` | `../open_source_assets/weights/unet_auconv3d.pth` | 114304512 | `cda997c2ee0120451a257c17348d47cf959048959b136d477504ba18de1e2833` |
+| `weights/ddim3d.pth` | `../open_source_assets/weights/ddim3d.pth` | 368615866 | `f15aed80315482c7165a22e06b11422eeb733bfb377b9e87b22be9ed29f3dfd1` |
 
 Original locations in this workspace:
 

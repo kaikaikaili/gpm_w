@@ -1,5 +1,5 @@
 {
-  "name": "ddim3d_ep747",
+  "name": "ddim3d",
   "arch": "ConditionalModel3D",
   "ch": 64,
   "ch_mult": [1, 2, 2, 2],

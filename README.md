@@ -15,8 +15,8 @@ horizontal grid. Two model families are released:
 
 | name | type | checkpoint | size |
 |---|---|---|---|
-| `auconv3d_morrison_ep50` | deterministic 3D attention U-Net | `weights/unet_auconv3d_morrison_ep50.pth` | 109 MB |
-| `ddim3d_ep747` | conditional 3D DDIM (generative, 50 steps) | `weights/ddim3d_ep747.pth` | 352 MB |
+| `unet_auconv3d` | deterministic 3D attention U-Net | `weights/unet_auconv3d.pth` | 109 MB |
+| `ddim3d` | conditional 3D DDIM (generative, 50 steps) | `weights/ddim3d.pth` | 352 MB |
 
 Both were trained on WRF typhoon simulations with the Morrison microphysics
 scheme, radiated through an offline dual-frequency radar simulator.
@@ -35,8 +35,8 @@ The two checkpoints are attached to the GitHub Release; checksums and sizes are
 in `assets/MANIFEST.md`. Put them at:
 
 ```
-weights/unet_auconv3d_morrison_ep50.pth
-weights/ddim3d_ep747.pth
+weights/unet_auconv3d.pth
+weights/ddim3d.pth
 ```
 
 `scripts/download_assets.py` reads `assets/assets.json`, which points at the
@@ -44,7 +44,7 @@ weights/ddim3d_ep747.pth
 
 ```bash
 python scripts/download_assets.py                 # both checkpoints
-python scripts/download_assets.py --only ddim3d_ep747
+python scripts/download_assets.py --only ddim3d
 ```
 
 The repository is currently private, so anonymous download URLs return 404. Set
@@ -66,7 +66,7 @@ U-Net on one compact case:
 ```bash
 python scripts/predict_unet.py \
     --case examples/sim/Lekima2019.npz \
-    --ckpt weights/unet_auconv3d_morrison_ep50.pth \
+    --ckpt weights/unet_auconv3d.pth \
     --norm-cfg configs/norm_cfg.json \
     --out outputs/unet.npz --figure outputs/unet.png
 ```
@@ -76,7 +76,7 @@ DDIM (stochastic, `--seed` and `--steps` control the sample):
 ```bash
 python scripts/predict_ddim.py \
     --case examples/sim/Lekima2019.npz \
-    --ckpt weights/ddim3d_ep747.pth \
+    --ckpt weights/ddim3d.pth \
     --norm-cfg configs/norm_cfg.json \
     --steps 50 --seed 0 \
     --out outputs/ddim.npz --figure outputs/ddim.png
@@ -133,6 +133,20 @@ assets/             asset manifest and checksums
   used as an uncertainty proxy.
 - The training data (WRF simulations + radar simulator output) is not part of
   this repository.
+
+## Citation
+
+If you use this code or the released weights, please cite:
+
+```bibtex
+@article{li2026verticalairmotion,
+  author  = {Li, Kai and Tan, Haotian and Pan, Xiang and Zhao, Kun and Jia, Huanmo and Zhang, Ziyi and Huang, Hao},
+  title   = {Toward Vertical-Air-Motion Retrieval from Non-Doppler Spaceborne Radar: A {GPM DPR} Application to Tropical Cyclones},
+  journal = {IEEE Transactions on Geoscience and Remote Sensing},
+  year    = {2026},
+  doi     = {10.1109/TGRS.2026.3760879}
+}
+```
 
 ## License
 

@@ -5,7 +5,7 @@ Requires the JAXA `gpm` package and access to 2A-DPR granules (PPS).  The
 pre-processing mirrors paper/gpm_w/gpm_ty/gpm_typhoon_unet_inference.py.
 
     python tools/export_gpm_cases.py --case Muifa2022
-    python tools/export_gpm_cases.py --case Koinu2022
+    python tools/export_gpm_cases.py --case Koinu2023
     python tools/export_gpm_cases.py --start 2022-09-14T19:25:00 --end 2022-09-14T19:30:00 \
         --name Muifa2022 --bbox 22 30 120 128 --out examples/gpm/Muifa2022.npz
 """

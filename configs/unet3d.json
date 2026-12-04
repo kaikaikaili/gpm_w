@@ -1,5 +1,5 @@
 {
-  "name": "auconv3d_morrison_ep50",
+  "name": "unet_auconv3d",
   "arch": "AttentionUNet3D",
   "img_ch": 2,
   "output_channels": 1,
